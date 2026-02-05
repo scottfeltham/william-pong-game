@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>William's Pong Game</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- iOS-specific PWA icons -->
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png">
+
+  <!-- PWA theme color -->
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-title" content="Pong">
+
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="ui-container">
+    <div id="menu-screen" class="screen active">
+      <h1>William's Pong</h1>
+      <div class="menu-buttons">
+        <button id="btn-1player" class="menu-btn">1 Player vs AI</button>
+        <button id="btn-2player" class="menu-btn">2 Players</button>
+      </div>
+      <button id="btn-leaderboard" class="menu-btn secondary leaderboard-btn">Leaderboard</button>
+      <button id="btn-replays" class="menu-btn secondary leaderboard-btn">Replays</button>
+    </div>
+    <div id="name-entry-screen" class="screen">
+      <h2 id="name-entry-title">Enter Names</h2>
+      <div id="name-inputs" class="name-inputs">
+        <div class="name-field">
+          <label for="player1-name">Player 1</label>
+          <input type="text" id="player1-name" placeholder="Enter name" maxlength="12">
+        </div>
+        <div class="name-field hidden" id="player2-name-field">
+          <label for="player2-name">Player 2</label>
+          <input type="text" id="player2-name" placeholder="Enter name" maxlength="12">
+        </div>
+      </div>
+      <div id="difficulty-select" class="hidden">
+        <p>Select Difficulty:</p>
+        <button data-difficulty="easy" class="difficulty-btn">Easy</button>
+        <button data-difficulty="medium" class="difficulty-btn">Medium</button>
+        <button data-difficulty="hard" class="difficulty-btn">Hard</button>
+      </div>
+      <button id="btn-start-game" class="menu-btn hidden">Start Game</button>
+      <button id="btn-back-to-menu" class="menu-btn secondary">Back</button>
+    </div>
+    <div id="leaderboard-screen" class="screen">
+      <h2>Leaderboard</h2>
+      <div id="leaderboard-list"></div>
+      <button id="btn-leaderboard-back" class="menu-btn secondary">Back</button>
+    </div>
+    <div id="replays-screen" class="screen">
+      <h2>Saved Replays</h2>
+      <div id="replays-list"></div>
+      <button id="btn-replays-back" class="menu-btn secondary">Back</button>
+    </div>
+    <div id="replay-controls" class="hidden">
+      <div class="replay-progress-container">
+        <input type="range" id="replay-progress" min="0" max="100" value="0" class="replay-slider">
+        <div class="replay-time">
+          <span id="replay-current-time">0:00</span> / <span id="replay-total-time">0:00</span>
+        </div>
+      </div>
+      <div class="replay-buttons">
+        <button id="btn-replay-play" class="replay-btn">▶</button>
+        <button id="btn-replay-pause" class="replay-btn hidden">⏸</button>
+        <button id="btn-replay-stop" class="replay-btn">⏹</button>
+        <select id="replay-speed" class="replay-speed">
+          <option value="0.5">0.5x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+      </div>
+    </div>
+    <div id="game-ui" class="screen">
+      <div id="score-display">
+        <span id="score-player1">0</span>
+        <span class="score-divider">-</span>
+        <span id="score-player2">0</span>
+      </div>
+      <div id="player-labels">
+        <span id="label-player1">Player 1</span>
+        <span id="label-player2">Player 2</span>
+      </div>
+      <button id="btn-pause" class="pause-btn">⏸</button>
+    </div>
+    <div id="pause-screen" class="screen">
+      <h2>Paused</h2>
+      <div class="pause-buttons">
+        <button id="btn-resume" class="menu-btn">Resume</button>
+        <button id="btn-quit" class="menu-btn secondary">Quit to Menu</button>
+      </div>
+    </div>
+    <div id="game-over-screen" class="screen">
+      <h2 id="winner-text">Player 1 Wins!</h2>
+      <div class="celebration"></div>
+      <button id="btn-save-replay" class="menu-btn">💾 Save Replay</button>
+      <button id="btn-play-again" class="menu-btn">Play Again</button>
+      <button id="btn-main-menu" class="menu-btn secondary">Main Menu</button>
+    </div>
+    <div id="countdown" class="hidden">3</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

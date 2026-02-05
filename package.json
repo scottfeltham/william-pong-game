@@ -1,0 +1,19 @@
+{
+  "name": "william-pong-game",
+  "version": "1.0.0",
+  "description": "A 3D Pong game for William, playable on iPad",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate-icons": "npx sharp-cli -i public/icons/icon.svg -o public/icons/icon-192.png resize 192 192 && npx sharp-cli -i public/icons/icon.svg -o public/icons/icon-512.png resize 512 512"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vite-plugin-pwa": "^0.17.4"
+  }
+}

@@ -1,0 +1,29 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Purple gradient background -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bg-gradient)" rx="80"/>
+
+  <!-- Center court line (dashed) -->
+  <line x1="256" y1="80" x2="256" y2="432"
+        stroke="white" stroke-width="8"
+        stroke-dasharray="20,15"
+        stroke-opacity="0.4"/>
+
+  <!-- Left paddle -->
+  <rect x="80" y="200" width="20" height="112"
+        fill="white" rx="10"/>
+
+  <!-- Right paddle -->
+  <rect x="412" y="200" width="20" height="112"
+        fill="white" rx="10"/>
+
+  <!-- Ball -->
+  <circle cx="256" cy="256" r="24" fill="white"/>
+</svg>
