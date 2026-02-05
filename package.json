@@ -7,12 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "generate-icons": "npx sharp-cli -i public/icons/icon.svg -o public/icons/icon-192.png resize 192 192 && npx sharp-cli -i public/icons/icon.svg -o public/icons/icon-512.png resize 512 512"
+    "generate-icons": "npx sharp-cli -i public/icons/icon.svg -o public/icons/icon-192.png resize 192 192 && npx sharp-cli -i public/icons/icon.svg -o public/icons/icon-512.png resize 512 512",
+    "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
     "three": "^0.160.0"
   },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "vite": "^5.0.0",
     "vite-plugin-pwa": "^0.17.4"
   }
